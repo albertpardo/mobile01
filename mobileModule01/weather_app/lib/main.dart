@@ -54,38 +54,42 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
     });
   }
 
+  // Viw function used by 'Currently', 'Today' and 'Weekly'
   Widget _buildTabView(String tabName) {
     // LayoutBuilder manage the size asigned in TabBarView using constraints
     return LayoutBuilder(
       builder: (context, constraints) {
+        // SingleChildScrollView  lets control the space TabBarView and avoid 'overflow'  
+        //    when the keyboard appears because 'search is pressed'
         return SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          // ConstrainedBox with BoxConstraints(minHeight: constraints.maxHeight) lets center the content vertically
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            // Here Center has delimited space and center his hildren vertical and horizontal
             child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
+              child: Column(
+                // The column should occupy only the minimum height necessary to contain its children.
+                mainAxisSize: MainAxisSize.min,
+                // The children are put on center
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    tabName,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  // add more elements to children list when if is true
+                  if (_locationLabel.isNotEmpty) ...[
+                    const SizedBox(height: 8),
                     Text(
-                      tabName,
+                      _locationLabel,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    if (_locationLabel.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        _locationLabel,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ],
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -97,7 +101,9 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 3,  // same number as TabBarView and TabBar
+      //Scaffold : basic visual structure of a screen, placing common elements such as 
+      //     the appBar, the main body, and the bottom bar in their standard positions.
       child: Scaffold(
         appBar: AppBar(
           titleSpacing: 8,
@@ -109,9 +115,12 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
               hintText: 'Search location...',
               prefixIcon: const Icon(Icons.search),
               border: InputBorder.none,
+              //Spalsfdfce for associate icons to TextField
               suffixIcon: Row(
+                // Lets to children to use minimal space in Row
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // Container is used ad vertical line
                   Container(
                     width: 1,
                     height: 24,
@@ -120,10 +129,10 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
                   IconButton(
                     tooltip: 'Geolocation',
                     icon: const Icon(Icons.near_me),
-                    onPressed: _onGeolocationPressed,
-                  ),
+                    onPrecd ..çssed: _onGeolocationPressed,
+                  ),cdffd
                 ],
-              ),
+              ),fdfdfdf
             ),
           ),
         ),
