@@ -129,10 +129,10 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
                   IconButton(
                     tooltip: 'Geolocation',
                     icon: const Icon(Icons.near_me),
-                    onPrecd ..çssed: _onGeolocationPressed,
-                  ),cdffd
+                    onPressed: _onGeolocationPressed,
+                  ),
                 ],
-              ),fdfdfdf
+              ),
             ),
           ),
         ),
