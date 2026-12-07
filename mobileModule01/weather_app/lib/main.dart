@@ -50,7 +50,7 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
   void _onGeolocationPressed() {
     _searchController.clear();
     setState(() {
-      _locationLabel = 'Set Location ....';
+      _locationLabel = 'Geolocation';
     });
   }
 
@@ -136,7 +136,7 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
             ),
           ),
         ),
-        // TabBarView: widget to show tabs content (with swiping- sliding horizontal  or press Tab)
+        // TabBarView: widget to show tabs content (with swiping-sliding horizontal or press Tab)
         body: TabBarView(
           children: [
             _buildTabView('Currently'),
