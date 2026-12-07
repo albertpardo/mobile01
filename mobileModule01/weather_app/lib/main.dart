@@ -54,7 +54,7 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
     });
   }
 
-  // Viw function used by 'Currently', 'Today' and 'Weekly'
+  // View function used by 'Currently', 'Today' and 'Weekly'
   Widget _buildTabView(String tabName) {
     // LayoutBuilder manage the size asigned in TabBarView using constraints
     return LayoutBuilder(
