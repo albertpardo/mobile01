@@ -115,12 +115,12 @@ class _WeatherHomePageState extends State<WeatherHomePage> {
               hintText: 'Search location...',
               prefixIcon: const Icon(Icons.search),
               border: InputBorder.none,
-              //Spalsfdfce for associate icons to TextField
+              //Space for associate icons to TextField
               suffixIcon: Row(
                 // Lets to children to use minimal space in Row
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Container is used ad vertical line
+                  // Container is used for vertical line
                   Container(
                     width: 1,
                     height: 24,
